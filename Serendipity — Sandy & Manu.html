@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serendipity — Sandy &amp; Manu</title>
+<meta name="claude:search" content="A romantic anniversary story website for a couple, Sandy and Manu, celebrating six months. A dark starry scroll experience with floating petals, a countdown to 18 December that unlocks a surprise of six flip-open promise cards, story chapters, a hold-to-forgive heart, open-when notes and a final question with a heart burst. Similar to a digital love letter or scrapbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400;1,600&family=Caveat:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0615;--rose:#ff5d8f;--blush:#ffc2d6;--gold:#ffd9a0;--ink:#fbeef4;--mut:#c9b3c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#2a0f3d 0%,#140a24 45%,#0b0615 100%);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12vh 7vw;text-align:center}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;margin:0}
+.script{font-family:Caveat,'Segoe Script',cursive;color:var(--blush)}
+.glow{background:linear-gradient(100deg,#ff9ec0,#ffd9a0,#ff5d8f,#ffc2d6);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;background:radial-gradient(circle at 50% 40%,#3a1250,#0b0615 70%);transition:opacity 1.6s ease,visibility 1.6s;text-align:center;padding:2rem}
+#intro.gone{opacity:0;visibility:hidden}
+.heart{width:92px;height:92px;position:relative;animation:beat 1.6s ease-in-out infinite;cursor:pointer;filter:drop-shadow(0 0 28px #ff3d7f)}
+.heart::before{content:"";position:absolute;inset:0;background:var(--rose);clip-path:path('M46 84C10 56 0 38 0 24 0 10 10 0 24 0c9 0 18 5 22 13C50 5 59 0 68 0c14 0 24 10 24 24 0 14-10 32-46 60z')}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+#intro p{margin:0;color:var(--mut);letter-spacing:.2em;font-size:.8rem;text-transform:uppercase}
+#intro h2{font-size:clamp(2rem,8vw,3.4rem)}
+/* hero */
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;color:var(--mut)}
+.hero h1{font-size:clamp(3.2rem,16vw,9rem);font-style:italic;line-height:1.05;margin:.4rem 0}
+.hero .names{font-size:clamp(1.6rem,6vw,2.6rem)}
+.scroll{margin-top:3rem;color:var(--mut);font-size:.8rem;letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(10px)}}
+/* countdown */
+.cd{display:flex;gap:clamp(.6rem,3vw,1.6rem);margin:2rem 0;flex-wrap:wrap;justify-content:center}
+.cd div{min-width:74px;padding:1.1rem .8rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,170,200,.25)}
+.cd b{display:block;font:500 clamp(1.8rem,8vw,3rem) 'Playfair Display',serif;color:var(--blush)}
+.cd b{font-variant-numeric:tabular-nums}
+.cd span{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mut)}
+/* chapters */
+.chap{max-width:640px;padding:2.4rem 2rem;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,170,200,.22);box-shadow:0 30px 80px rgba(255,60,130,.12)}
+.chap .num{font-size:1.5rem}
+.chap h2{font-size:clamp(1.7rem,6vw,2.5rem);margin:.3rem 0 1rem;font-style:italic}
+.chap p{margin:0;font-size:1.05rem;color:#f0dbe6}
+.chapsec{min-height:90vh}
+/* reveal */
+.rv{opacity:0;transform:translateY(46px) scale(.97);filter:blur(6px);transition:all 1.3s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none;filter:none}
+/* little things */
+.things{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;max-width:720px;margin-top:2rem}
+.things span{padding:.7rem 1.2rem;border-radius:999px;background:rgba(255,93,143,.12);border:1px solid rgba(255,150,190,.3);font-family:Caveat,cursive;font-size:1.35rem;color:var(--blush);animation:fl 5s ease-in-out infinite}
+.things span:nth-child(2n){animation-delay:-1.7s}.things span:nth-child(3n){animation-delay:-3.2s}
+@keyframes fl{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+/* letter */
+.letter{max-width:620px;padding:2.6rem 2rem;border-radius:6px 24px 6px 24px;background:linear-gradient(170deg,#fff3e6,#ffe4ec);color:#4a2236;text-align:left;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 60px rgba(255,93,143,.25)}
+.letter h2{font-family:Caveat,cursive;font-size:2.4rem;color:#c2275c}
+.letter p{margin:.9rem 0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.08rem}
+.letter .sig{font-family:Caveat,cursive;font-style:normal;font-size:1.9rem;color:#c2275c;text-align:right}
+/* finale */
+.finale h2{font-size:clamp(1.8rem,7vw,3.2rem);font-style:italic;max-width:760px}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.4rem;position:relative;min-height:64px}
+button{font:500 1.05rem Inter,sans-serif;padding:1rem 2rem;border-radius:999px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff5d8f,#c2275c);box-shadow:0 12px 40px rgba(255,60,130,.5);transition:transform .3s}
+button:hover{transform:scale(1.06)}
+button.ghost{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(255,170,200,.35)}
+#final{display:none;margin-top:2rem}
+#final.show{display:block;animation:pop 1.6s cubic-bezier(.2,.9,.2,1) both}
+#final h1{font-size:clamp(2.4rem,11vw,5.5rem);font-style:italic}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.box{font-size:5rem;animation:shake 2.4s ease-in-out infinite;filter:drop-shadow(0 0 30px #ff5d8f)}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}85%{transform:rotate(-8deg)}90%{transform:rotate(8deg)}}
+#opened{animation:pop 1.8s both}
+.big{font-size:clamp(3.4rem,17vw,8rem);font-style:italic;margin:.3rem 0}
+.coupons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;max-width:860px;width:100%}
+.cp{perspective:900px;height:200px;cursor:pointer}
+.cp div{position:relative;width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.cp.flip div{transform:rotateY(180deg)}
+.cp span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1.2rem;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cp .f{background:linear-gradient(145deg,#ff5d8f,#8a2a6e);font:1.8rem Caveat,cursive;box-shadow:0 18px 50px rgba(255,60,130,.35)}
+.cp .k{transform:rotateY(180deg);background:linear-gradient(160deg,#fff3e6,#ffe4ec);color:#4a2236;font-family:'Playfair Display',serif;font-size:.95rem;font-style:italic}
+.cp .k b{font:700 1.7rem Caveat,cursive;color:#c2275c;font-style:normal;margin-bottom:.4rem}
+.sub{max-width:560px;color:var(--mut)}
+#reunite{max-width:340px;width:100%;height:auto;margin:1.5rem 0}
+#reunite .hp{fill:none;stroke:url(#g);stroke-width:2.5;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 3.2s ease 3s}
+#reunite.in .hp{stroke-dashoffset:0}
+#reunite .st{transition:transform 3s cubic-bezier(.5,0,.2,1) .6s;filter:drop-shadow(0 0 8px #ffd9a0)}
+#reunite.in .a{transform:translate(128px,-4px)}
+#reunite.in .b{transform:translate(-128px,-4px)}
+details{width:100%;max-width:560px;margin:.6rem 0;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,170,200,.25);text-align:left;overflow:hidden}
+summary{cursor:pointer;padding:1rem 1.4rem;font:1.5rem Caveat,cursive;color:var(--blush);list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary{color:var(--gold)}
+details p{margin:0;padding:0 1.4rem 1.3rem;font-family:'Playfair Display',serif;font-style:italic;color:#f6e2ec;animation:pop 1s both}
+.hold{width:150px;height:150px;position:relative;margin-top:2.5rem;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.hold svg{position:absolute;inset:0;width:100%;height:100%}
+.hold .rg{fill:none;stroke:var(--rose);stroke-width:5;stroke-linecap:round;stroke-dasharray:339;stroke-dashoffset:339;transform:rotate(-90deg);transform-origin:75px 75px}
+.hold i{position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;font-style:normal;animation:beat 1.6s infinite}
+#heldmsg{display:none;margin-top:1.5rem}
+footer{padding:4rem 1rem 6rem;text-align:center;color:var(--mut);font-size:.8rem;letter-spacing:.2em;position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div id="intro">
+  <p>Something small, made only for you</p>
+  <div class="heart" id="open" role="button" aria-label="Open"></div>
+  <h2 class="script">Sandy, tap the heart</h2>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow rv">A story that began with a notification</div>
+    <h1 class="glow rv">Serendipity</h1>
+    <div class="names script rv">Sandy &amp; Manu</div>
+    <div class="eyebrow rv" style="margin-top:1.4rem">Six months · 18 December</div>
+    <div class="scroll rv">SCROLL SLOWLY ↓</div>
+  </section>
+
+  <section>
+    <div class="eyebrow rv">Until our six months</div>
+    <div class="cd rv" id="cd"></div>
+    <p class="script rv" id="cdnote" style="font-size:1.8rem;margin:0">every second is a little closer to you</p>
+  </section>
+
+  <section id="gift">
+    <div id="sealed" class="rv">
+      <div class="box">🎁</div>
+      <h2 class="glow">Something is waiting for you</h2>
+      <p class="sub" style="margin:.6rem auto">It opens by itself at midnight on 18 December. Come back then, and no peeking 💗</p>
+    </div>
+    <div id="opened" style="display:none">
+      <div class="eyebrow">18 December · six months</div>
+      <h1 class="glow big">Six months</h1>
+      <p class="script" style="font-size:1.8rem;margin:.2rem 0 1.6rem">Six little promises, just for you. Tap each one to open it.</p>
+      <div class="coupons" id="coupons"></div>
+      <p class="sub" style="margin:1.6rem auto 0">Screenshot the one you want and send it to me. I will never say no.</p>
+    </div>
+  </section>
+
+  <section class="chapsec"><div class="chap rv"><div class="num script">Chapter one</div><h2>Two strangers</h2><p>There are a million ways for two people to cross paths, but sometimes the universe chooses the simplest one: a little notification, an ordinary conversation, and two strangers with no idea they were about to become something extraordinary in each other’s lives.</p></div></section>
+
+  <section class="chapsec"><div class="chap rv"><div class="num script">Chapter two</div><h2>Best friends, then twins</h2><p>One conversation became another, one night became a thousand little memories, and somewhere between laughter and arguments and endless talks, two strangers found someone who spoke the language of their soul without needing a dictionary.</p></div></section>
+
+  <section class="chapsec"><div class="chap rv"><div class="num script">Chapter three</div><h2>The fire in her</h2><p>He didn’t fall for a perfect girl from a perfect story. He fell for Sandy, the girl who questioned everything, stood her ground, and refused to let the whole world decide who she should become. He admired the fire in her, not because he wanted to hold it, but because he hoped it would never go out.</p></div></section>
+
+  <section>
+    <h2 class="rv"><span class="glow">The little things</span></h2>
+    <p class="rv" style="max-width:520px;color:var(--mut)">Not grand gestures or impossible promises. Just these.</p>
+    <div class="things rv">
+      <span>her name makes a day kinder</span><span>her laughter turns silence into music</span><span>our random convos</span><span>movie nights</span><span>silly jokes</span><span>a hundred unrelated things</span><span>someone miles away, somehow here</span><span>the lil version of happiness</span>
+    </div>
+  </section>
+
+  <section class="chapsec"><div class="chap rv"><div class="num script">Chapter four</div><h2>A world made of code</h2><p>When words alone seemed too small for everything he felt, Manu did something unusual. He built a little world out of code, colours and countless thoughts, where an ordinary boy tried to place an extraordinary feeling. Among all the people life could have introduced him to, he was grateful it had introduced him to her.</p></div></section>
+
+  <section>
+    <div class="eyebrow rv">Month five</div>
+    <h2 class="rv"><span class="glow">We got quiet. We stayed.</span></h2>
+    <svg id="reunite" class="rv" viewBox="0 0 320 200" aria-label="Two stars drifting back together into a heart">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff9ec0"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient></defs>
+      <path class="hp" pathLength="100" d="M160 175C60 110 50 50 100 40C130 35 150 55 160 75C170 55 190 35 220 40C270 50 260 110 160 175Z"/>
+      <g class="st a"><circle cx="22" cy="100" r="7" fill="#ffc2d6"/><text x="22" y="125" fill="#ffc2d6" font-size="15" text-anchor="middle" font-family="Caveat,cursive">Sandy</text></g>
+      <g class="st b"><circle cx="298" cy="100" r="7" fill="#ffd9a0"/><text x="298" y="125" fill="#ffd9a0" font-size="15" text-anchor="middle" font-family="Caveat,cursive">Manu</text></g>
+    </svg>
+    <p class="sub rv">For one night we drifted apart. Look how quickly we found our way back.</p>
+    <p class="sub script rv" style="font-size:1.6rem;margin:2rem 0 .6rem">Open these when you need them</p>
+    <details class="rv"><summary>…when you’re upset</summary><p>You don’t have to be cheerful around me all the time. You don’t have to hide your anger, sadness or disappointment. I want the real you, with every little emotion that makes you who you are.</p></details>
+    <details class="rv"><summary>…when you miss me</summary><p>I wish I could sit beside you, listen to all your stories, ask about your day and talk about the most ridiculous things imaginable. I wish we could watch a movie without the internet becoming the villain of our story.</p></details>
+    <details class="rv"><summary>…when we argue</summary><p>I never want our misunderstandings to become bigger than our willingness to understand each other.</p></details>
+    <details class="rv"><summary>…when you doubt me</summary><p>Your feelings have a place in my heart. I never want you to question whether I care about what you have to say.</p></details>
+    <details class="rv"><summary>…when you want to give up on a bad day</summary><p>I don’t need every day with you to be perfect, Sandy. I just want the opportunity to keep making beautiful ordinary days with you.</p></details>
+    <div class="hold rv" id="hold"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="54" fill="none" stroke="rgba(255,170,200,.2)" stroke-width="5"/><circle class="rg" cx="75" cy="75" r="54"/></svg><i>💗</i></div>
+    <p class="script" id="holdhint" style="font-size:1.5rem;color:var(--blush);margin:.8rem 0 0">Press and hold, if you’ll hold my hand again</p>
+    <div id="heldmsg"><h2 class="glow" style="font-size:clamp(1.8rem,7vw,3rem);font-style:italic">Thank you for staying.</h2><p class="script" style="font-size:1.7rem;margin:.4rem 0">Yesterday is just a silly little story now.<br>Two people who cared enough to understand each other better.</p></div>
+  </section>
+
+  <section>
+    <div class="chap rv"><div class="num script">Chapter five</div><h2>January 2027</h2><p>It waits like an unopened letter, holding a thousand possibilities neither of us can read just yet. Not every beautiful flower should be asked to bloom before its season, and some hearts deserve the freedom to choose their own spring.</p></div>
+  </section>
+
+  <section class="finale">
+    <div class="eyebrow rv">One last page</div>
+    <h2 class="rv"><span class="glow">If our story were a book, I wouldn’t ask for the last page.</span></h2>
+    <p class="script rv" style="font-size:2rem;margin:1rem 0 0">I’d simply ask for another chapter. And then another.</p>
+    <p class="rv" style="color:var(--mut)">And then, if you’ll let me, one more.</p>
+    <div class="btns rv" id="btns">
+      <button id="yes">Yes, one more chapter 💗</button>
+      <button class="ghost" id="yes2">Always, bangaram</button>
+    </div>
+    <div id="final">
+      <h1 class="glow">Happy six months, bangaram</h1>
+      <p class="script" style="font-size:2rem;margin:.6rem 0">with all the affection in the world,</p>
+      <p class="script" style="font-size:2.6rem;margin:0">Manu</p>
+    </div>
+  </section>
+</main>
+<footer>MADE OF CODE, COLOURS &amp; COUNTLESS THOUGHTS · FOR SANDY</footer>
+
+<script>
+(function(){
+var cv=document.getElementById('bg'),cx=cv.getContext('2d'),W,H,DPR=Math.min(window.devicePixelRatio||1,2);
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+rs();addEventListener('resize',rs);
+var small=W<600,stars=[],pet=[],sp=[],burst=[];
+for(var i=0;i<(small?90:160);i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.2,p:Math.random()*6.28,s:.5+Math.random()*1.5});
+for(i=0;i<(small?16:30);i++)pet.push(np(true));
+function np(init){return{x:Math.random()*W,y:init?Math.random()*H:-20,z:.5+Math.random()*1.2,r:Math.random()*6.28,vr:(Math.random()-.5)*.03,vx:(Math.random()-.5)*.6,vy:.4+Math.random()*.8,h:Math.random()<.5}}
+function heart(x,y,s,rot,col,a){cx.save();cx.translate(x,y);cx.rotate(rot);cx.scale(s,s);cx.globalAlpha=a;cx.fillStyle=col;cx.beginPath();cx.moveTo(0,6);cx.bezierCurveTo(-12,-4,-6,-14,0,-7);cx.bezierCurveTo(6,-14,12,-4,0,6);cx.fill();cx.restore()}
+function petal(x,y,s,rot,a){cx.save();cx.translate(x,y);cx.rotate(rot);cx.scale(s,s);cx.globalAlpha=a;cx.fillStyle='#ff8fb3';cx.beginPath();cx.ellipse(0,0,4,8,0,0,6.28);cx.fill();cx.restore()}
+var t=0;
+function frame(){t+=.016;cx.clearRect(0,0,W,H);
+stars.forEach(function(s){cx.globalAlpha=.3+.7*Math.abs(Math.sin(t*s.s+s.p));cx.fillStyle='#ffe9f2';cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,6.28);cx.fill()});
+pet.forEach(function(p,i){p.x+=p.vx+Math.sin(t+i)*.5;p.y+=p.vy;p.r+=p.vr;if(p.y>H+20)pet[i]=np(false);
+if(p.h)heart(p.x,p.y,p.z*.8,p.r*.3,'#ff6f9f',.55);else petal(p.x,p.y,p.z*.8,p.r,.5)});
+sp=sp.filter(function(s){return s.l>0});sp.forEach(function(s){s.x+=s.vx;s.y+=s.vy;s.l-=.02;heart(s.x,s.y,s.z,0,'#ffd9a0',Math.max(s.l,0))});
+burst=burst.filter(function(b){return b.l>0});burst.forEach(function(b){b.x+=b.vx;b.y+=b.vy;b.vy+=.08;b.r+=.05;b.l-=.008;heart(b.x,b.y,b.z,b.r,b.c,Math.max(b.l,0))});
+cx.globalAlpha=1;requestAnimationFrame(frame)}
+frame();
+var last=0;
+function trail(e){var n=Date.now();if(n-last<40)return;last=n;sp.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.2,vy:Math.random()*-1.2,l:1,z:.5+Math.random()*.5})}
+addEventListener('pointermove',trail);addEventListener('pointerdown',trail);
+function boom(){var cols=['#ff5d8f','#ffc2d6','#ffd9a0','#ff9ec0','#fff'];for(var i=0;i<(small?120:220);i++){var a=Math.random()*6.28,v=2+Math.random()*9;burst.push({x:W/2,y:H*.55,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,l:1.4,z:.8+Math.random()*1.6,r:Math.random()*6,c:cols[i%5]})}}
+// intro
+var intro=document.getElementById('intro');
+document.getElementById('open').addEventListener('click',function(){boom();intro.classList.add('gone');setTimeout(function(){intro.style.display='none'},1700)});
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)});
+// countdown to 18 Dec 2026
+var cd=document.getElementById('cd'),TEST=location.hash==='#preview',unl=false,seen=false;
+var CP=[['A movie night','No internet connection allowed to become the villain this time.'],['A bad-day call','Whenever you’re upset, I’ll drop everything and just listen.'],['Tell me anything','You never have to hide your anger, sadness or disappointment. I want the real you.'],['A fresh start','Any argument can be redeemed with one honest conversation.'],['A day planned by me','One date, entirely my idea, the moment we’re in the same place.'],['Another chapter','Redeemable forever. One more chapter. And then another.']];
+function unlock(){if(unl)return;unl=true;document.getElementById('sealed').style.display='none';document.getElementById('opened').style.display='block';
+var c=document.getElementById('coupons');CP.forEach(function(p,i){var e=document.createElement('div');e.className='cp';e.innerHTML='<div><span class="f">💌 No. '+(i+1)+'<small style="font:300 .75rem Inter,sans-serif;opacity:.8">tap to open</small></span><span class="k"><b>'+p[0]+'</b>'+p[1]+'</span></div>';e.addEventListener('click',function(){e.classList.toggle('flip')});c.appendChild(e)});
+boom();var n=0,iv=setInterval(function(){boom();if(++n>4)clearInterval(iv)},1800);if(seen)document.getElementById('gift').scrollIntoView({behavior:'smooth'})}
+function tick(){var now=new Date(),tg=new Date(2026,11,18,0,0,0),d=TEST?0:tg-now;
+if(d<=0){if(!unl){cd.innerHTML='<div><b>6</b><span>months of us</span></div>';document.getElementById('cdnote').textContent='today is our day, my love'}unlock();return}seen=true;
+var v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60],l=['days','hours','mins','secs'];
+if(!cd.querySelector('b')){cd.innerHTML=l.map(function(x){return'<div><b>00</b><span>'+x+'</span></div>'}).join('')}
+var bs=cd.querySelectorAll('b');v.forEach(function(x,i){var s=String(x).padStart(2,'0');if(bs[i]&&bs[i].textContent!==s)bs[i].textContent=s})}
+tick();(function loop(){setTimeout(function(){tick();loop()},1000-Date.now()%1000+5)})();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+// finale
+function yes(){boom();setTimeout(boom,500);setTimeout(boom,1100);document.getElementById('btns').style.display='none';document.getElementById('final').classList.add('show');document.getElementById('final').scrollIntoView({behavior:'smooth',block:'center'})}
+document.getElementById('yes').addEventListener('click',yes);
+document.getElementById('yes2').addEventListener('click',yes);
+// hold to forgive
+var rg=document.querySelector('.rg'),hd=document.getElementById('hold'),pr=0,hp=false,dn=false;
+['pointerdown'].forEach(function(n){hd.addEventListener(n,function(){hp=true})});
+['pointerup','pointerleave','pointercancel'].forEach(function(n){hd.addEventListener(n,function(){hp=false})});
+hd.addEventListener('contextmenu',function(e){e.preventDefault()});
+function hl(){if(!dn){if(hp)pr+=.016/2.5;else pr=Math.max(0,pr-.03);rg.style.strokeDashoffset=339*(1-Math.min(pr,1));if(pr>=1){dn=true;boom();setTimeout(boom,450);document.getElementById('heldmsg').style.display='block';document.getElementById('holdhint').style.display='none'}}requestAnimationFrame(hl)}
+hl();
+})();
+</script>
+</body>
+</html>
